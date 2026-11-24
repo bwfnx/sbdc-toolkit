@@ -61,6 +61,41 @@ def test_migration_keeps_every_link():
     assert want <= got, want - got
 
 
+def _tmp_docs(d):
+    docs = Path(d) / "docs"
+    docs.mkdir()
+    shutil.copy(HERE.parent / "docs" / "resources.html", docs)
+    shutil.copy(HERE.parent / "docs" / "resources.json", docs)
+    return docs
+
+
+def _raises(docs, *words):
+    try:
+        b.build(docs)
+    except ValueError as err:
+        assert all(w in str(err) for w in words), str(err)
+    else:
+        raise AssertionError("build did not raise")
+
+
+def test_unknown_topic_raises():
+    import json
+    with tempfile.TemporaryDirectory() as d:
+        docs = _tmp_docs(d)
+        data = json.loads((docs / "resources.json").read_text(encoding="utf-8"))
+        data["cards"].append(card("Typo card", "Strt here"))
+        (docs / "resources.json").write_text(json.dumps(data), encoding="utf-8")
+        _raises(docs, "Typo card", "Strt here")
+
+
+def test_missing_marker_raises():
+    with tempfile.TemporaryDirectory() as d:
+        docs = _tmp_docs(d)
+        p = docs / "resources.html"
+        p.write_text(p.read_text(encoding="utf-8").replace("<!-- cards:start -->", ""), encoding="utf-8")
+        _raises(docs, "<!-- cards:start -->")
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

@@ -62,8 +62,17 @@ def render_topic_page(topic, data, style):
 def build(docs):
     docs = Path(docs)
     data = json.loads((docs / "resources.json").read_text(encoding="utf-8"))
+    known = set(TOPICS) | {PINNED}
+    for c in data["cards"]:
+        if c["topic"] not in known:
+            raise ValueError(f'card "{c["title"]}" has unknown topic "{c["topic"]}"')
     page = (docs / "resources.html").read_text(encoding="utf-8")
-    pre, rest = page.split(START)
+    for m in (START, END):
+        if page.count(m) != 1:
+            raise ValueError(f"resources.html needs exactly one {m} marker, found {page.count(m)}")
+    pre, rest = page.split(START, 1)
+    if END not in rest:
+        raise ValueError(f"{END} must come after {START} in resources.html")
     post = rest.split(END, 1)[1]
     (docs / "resources.html").write_text(
         f"{pre}{START}\n{render_sections(data)}\n{END}{post}", encoding="utf-8", newline="\n")
