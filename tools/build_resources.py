@@ -7,8 +7,8 @@ import json
 import re
 from pathlib import Path
 
-TOPICS = ["Client meetings & notes", "Funding & lending", "Reporting & Neoserra",
-          "Events & training", "Marketing & outreach", "My day"]
+TOPICS = ["My day", "Client meetings & notes", "Funding & lending",
+          "Marketing & outreach", "Events & training", "Reporting & Neoserra"]  # spec 8.5 order
 PINNED = "Start here"
 START, END = "<!-- cards:start -->", "<!-- cards:end -->"
 e = html.escape
@@ -20,6 +20,9 @@ def slug(topic):
 
 def render_card(card, base=""):
     def href(h):
+        bare = re.sub(r"[\x00-\x20]", "", h)  # browsers drop these before reading the scheme
+        if re.match(r"[a-z][a-z0-9+.-]*:", bare, re.I) and not re.match(r"https?:", bare, re.I):
+            raise ValueError(f'card "{card["title"]}" link "{h}" must be http(s) or relative')
         return h if re.match(r"[a-z][a-z0-9+.-]*:|#", h, re.I) else base + h
     links = "".join(f'<a href="{e(href(l["href"]))}">{e(l["label"])}</a>' for l in card["links"])
     return (f'<div class="dcard"><div class="org">{e(card["title"])}</div>'

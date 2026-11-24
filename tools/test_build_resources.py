@@ -18,6 +18,35 @@ def test_slug():
     assert b.slug("Reporting & Neoserra") == "reporting-neoserra"
 
 
+def test_topics_in_spec_order():
+    assert b.TOPICS == ["My day", "Client meetings & notes", "Funding & lending",
+                        "Marketing & outreach", "Events & training", "Reporting & Neoserra"]
+
+
+def test_unsafe_href_rejected():
+    for bad in ("javascript:alert(1)", " JavaScript:alert(1)", "java\tscript:x", "data:text/html,x", "vbscript:x"):
+        try:
+            b.render_card(card("Bad", "Start here", href=bad))
+        except ValueError as err:
+            assert "Bad" in str(err), str(err)
+        else:
+            raise AssertionError(f"accepted {bad!r}")
+    for ok in ("https://example.org/a", "HTTP://example.org", "a.html", "resources/x/y.pdf", "#top"):
+        b.render_card(card("Ok", "Start here", href=ok))
+
+
+def test_build_rejects_unsafe_href():
+    import json
+    with tempfile.TemporaryDirectory() as d:
+        docs = _tmp_docs(d)
+        data = json.loads((docs / "resources.json").read_text(encoding="utf-8"))
+        data["cards"].append(card("Evil card", "Start here", href="javascript:alert(1)"))
+        (docs / "resources.json").write_text(json.dumps(data), encoding="utf-8")
+        before = (docs / "resources.html").read_bytes()
+        _raises(docs, "Evil card")
+        assert (docs / "resources.html").read_bytes() == before
+
+
 def test_html_escaped():
     out = b.render_card(card("Q&A <draft> “GovCon”", "Start here"))
     assert "Q&amp;A &lt;draft&gt;" in out and "<draft>" not in out and "“GovCon”" in out
