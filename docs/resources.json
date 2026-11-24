@@ -1,0 +1,203 @@
+{
+ "intros": {
+  "Start here": "Free AI skills and how-to guides built by the Maryland SBDC AI Co-Working team for business advisors.",
+  "Events & training": "Everything used to run each class, ready to copy. Links, form IDs and contact details are placeholders: swap in your own."
+ },
+ "cards": [
+  {
+   "title": "Maryland SBDC Consultant Toolkit",
+   "tagline": "15 AI skills for advisors, from transcript to action plan to market sizing and capital readiness, each with a plain-language guide.",
+   "links": [
+    {
+     "label": "Skill guides",
+     "href": "index.html"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/bwfnx/sbdc-toolkit"
+    }
+   ],
+   "topic": "Start here",
+   "kind": "Guide",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "SBDC AI Quick-Start",
+   "tagline": "One page to get an advisor from zero to a working AI setup with the toolkit installed.",
+   "links": [
+    {
+     "label": "Open",
+     "href": "resources/ai-quick-start/"
+    }
+   ],
+   "topic": "Start here",
+   "kind": "Guide",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "SBDC AI Admin Kit",
+   "tagline": "The skill standard, a staff-guide generator and a converter for moving custom GPTs to skills before OpenAI retires them on Dec 11.",
+   "links": [
+    {
+     "label": "GitHub",
+     "href": "https://github.com/bwfnx/sbdc-ai-admin-kit"
+    }
+   ],
+   "topic": "Start here",
+   "kind": "Guide",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "Agent skills marketplace",
+   "tagline": "The team’s general-purpose skills, installable as a plugin marketplace.",
+   "links": [
+    {
+     "label": "GitHub",
+     "href": "https://github.com/bwfnx/agent-skills"
+    }
+   ],
+   "topic": "Start here",
+   "kind": "Guide",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "GovCon 1: Business Development Lifecycle",
+   "tagline": "Deck, QR worksheet form builder, automatic follow-up email script and run sheet from the 2026 “Winning That Government Contracting Award” series.",
+   "links": [
+    {
+     "label": "Slides (PDF)",
+     "href": "resources/govcon-1-business-development-lifecycle/Session-1-Business-Development-Lifecycle-slides.pdf"
+    },
+    {
+     "label": "Live deck",
+     "href": "resources/govcon-1-business-development-lifecycle/Business-Development-Lifecycle-2026-09-28.html"
+    },
+    {
+     "label": "Full kit",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/govcon-1-business-development-lifecycle"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "GovCon 2: Team Roles and Responsibilities",
+   "tagline": "Deck, QR worksheet form builder, automatic follow-up email script and run sheet from the 2026 “Winning That Government Contracting Award” series.",
+   "links": [
+    {
+     "label": "Slides (PDF)",
+     "href": "resources/govcon-2-team-roles/Session-2-Team-Roles-and-Responsibilities-slides.pdf"
+    },
+    {
+     "label": "Live deck",
+     "href": "resources/govcon-2-team-roles/Team-Roles-and-Responsibilities-2026-09-30.html"
+    },
+    {
+     "label": "Full kit",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/govcon-2-team-roles"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "GovCon 3: How to Read a Federal RFP",
+   "tagline": "Deck, QR worksheet form builder, automatic follow-up email script and run sheet from the 2026 “Winning That Government Contracting Award” series.",
+   "links": [
+    {
+     "label": "Slides (PDF)",
+     "href": "resources/govcon-3-read-a-federal-rfp/Session-3-How-to-Read-a-Federal-RFP-slides.pdf"
+    },
+    {
+     "label": "Live deck",
+     "href": "resources/govcon-3-read-a-federal-rfp/How-to-Read-an-RFP-2026-10-02.html"
+    },
+    {
+     "label": "Example compliance matrix",
+     "href": "resources/govcon-3-read-a-federal-rfp/W912DR26QA051-Compliance-Matrix-EXAMPLE.xlsx"
+    },
+    {
+     "label": "Full kit",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/govcon-3-read-a-federal-rfp"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "GovCon 4: Basics of Proposal Writing",
+   "tagline": "Deck, QR worksheet form builder, automatic follow-up email script and run sheet from the 2026 “Winning That Government Contracting Award” series.",
+   "links": [
+    {
+     "label": "Slides (PDF)",
+     "href": "resources/govcon-4-proposal-writing/Session-4-Basics-of-Proposal-Writing-slides.pdf"
+    },
+    {
+     "label": "Live deck",
+     "href": "resources/govcon-4-proposal-writing/Basics-of-Proposal-Writing-2026-10-05.html"
+    },
+    {
+     "label": "Proposal-writing checklist",
+     "href": "resources/govcon-4-proposal-writing/Proposal-Writing-Checklist.pdf"
+    },
+    {
+     "label": "Full kit",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/govcon-4-proposal-writing"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "Process Teardown workshop",
+   "tagline": "Pick one process, mark each step Judgment or Repeatable, and hand the first repeatable step to AI. Worksheet, three worked teardowns, deck prompts and a scoring rubric.",
+   "links": [
+    {
+     "label": "Worksheet",
+     "href": "resources/process-teardown/worksheet.html"
+    },
+    {
+     "label": "Full kit",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/process-teardown"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "AI class catalog",
+   "tagline": "Four ready-to-schedule AI classes for small-business owners, plus the spec template and tool fact sheet behind them.",
+   "links": [
+    {
+     "label": "Open",
+     "href": "resources/ai-class-catalog/"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Workshop kit",
+   "added": "2026-10-08"
+  },
+  {
+   "title": "Stream Kit",
+   "tagline": "Starting Soon, Be Right Back and Thank You screens in Maryland SBDC colors. Put your own name in the “Hosted by” line.",
+   "links": [
+    {
+     "label": "Starting Soon",
+     "href": "resources/stream-kit/Starting%20Soon%20-%20AI%20Co-Working.html"
+    },
+    {
+     "label": "All screens",
+     "href": "https://github.com/bwfnx/sbdc-toolkit/tree/main/docs/resources/stream-kit"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Screens",
+   "added": "2026-10-08"
+  }
+ ]
+}
