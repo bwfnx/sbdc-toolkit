@@ -1,0 +1,358 @@
+<title>GovCon pWin Scorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<style>
+/* Layout: navy brand band, then the four C's on the left and a sticky verdict card on the right (stacks under 880px). Maryland SBDC tokens from the GovCon deck. */
+:root{
+  --brand-red:#d11142;
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#14202e; --muted:#5a6573; --line:#d6dce4; --line-strong:#aeb8c5;
+  --band:#002d62; --band-ink:#ffffff; --band-muted:#c6d4e6;
+  --accent:#002d62; --accent-ink:#ffffff; --focus:#d11142;
+  --weak:#b00d38; --weak-bg:#fceef2;
+  --ok:#8a5a10; --ok-bg:#fbf1e1;
+  --strong:#1f7a4d; --strong-bg:#e6f3ec;
+  --lean:#1f5290; --lean-bg:#e8eef5;
+  --font-display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --font-body:Arial,'Helvetica Neue',Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a121d; --surface:#111d2c; --ink:#e7ecf2; --muted:#9aa7b7; --line:#24364b; --line-strong:#3d5470;
+    --band:#00162e; --band-ink:#ffffff; --band-muted:#8ea9cc;
+    --accent:#8ea9cc; --accent-ink:#00162e; --focus:#f0a3b7;
+    --weak:#f3a9bc; --weak-bg:#3a1621;
+    --ok:#f2c47c; --ok-bg:#382a13;
+    --strong:#86d6ab; --strong-bg:#11301f;
+    --lean:#9db8dc; --lean-bg:#142b47;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a121d; --surface:#111d2c; --ink:#e7ecf2; --muted:#9aa7b7; --line:#24364b; --line-strong:#3d5470;
+  --band:#00162e; --band-ink:#ffffff; --band-muted:#8ea9cc;
+  --accent:#8ea9cc; --accent-ink:#00162e; --focus:#f0a3b7;
+  --weak:#f3a9bc; --weak-bg:#3a1621;
+  --ok:#f2c47c; --ok-bg:#382a13;
+  --strong:#86d6ab; --strong-bg:#11301f;
+  --lean:#9db8dc; --lean-bg:#142b47;
+  color-scheme:dark;
+}
+
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+header.band{background:var(--band);color:var(--band-ink);border-bottom:6px solid var(--brand-red)}
+header.band .wrap{padding-block:28px 26px;display:grid;gap:8px}
+.eyebrow{font:700 12px/1.3 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted)}
+h1{font:800 clamp(30px,5vw,44px)/1.05 var(--font-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:4px 0 0;max-width:62ch;color:var(--band-muted);font-size:17px}
+.lede b{color:var(--band-ink)}
+
+main .wrap{padding-block:24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media (max-width:880px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:16px;min-width:0}
+
+.example{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);font-size:14px}
+.example b{color:var(--ink)}
+
+label.opp{display:grid;gap:6px;font:700 13px/1.3 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input[type=text]{font:16px var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:11px 12px;width:100%;box-sizing:border-box}
+
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:640px){.cs{grid-template-columns:minmax(0,1fr)}}
+fieldset.c{margin:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;gap:12px;min-width:0}
+fieldset.c legend{padding:0;float:left;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+fieldset.c legend + *{clear:both}
+.cname{font:800 22px/1.1 var(--font-display)}
+.cval{font:700 13px var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.q{margin:0;color:var(--muted);font-size:14.5px}
+
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale label{display:grid;place-items:center;height:44px;border:1px solid var(--line-strong);border-radius:6px;font:700 18px var(--font-display);cursor:pointer;color:var(--ink);background:var(--surface);font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s}
+.scale label:hover{border-color:var(--accent)}
+.scale input:focus-visible + label{outline:3px solid var(--focus);outline-offset:2px}
+.scale input:checked + label[data-lvl=weak]{background:var(--weak-bg);border-color:var(--weak);color:var(--weak)}
+.scale input:checked + label[data-lvl=ok]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.scale input:checked + label[data-lvl=strong]{background:var(--strong-bg);border-color:var(--strong);color:var(--strong)}
+.scale input:checked + label{box-shadow:inset 0 0 0 1px currentColor}
+
+.anchors{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
+.anchors li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}
+.anchors b{font-family:var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
+
+fieldset.stops{margin:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;gap:10px}
+fieldset.stops legend{padding:0 4px;font:800 18px var(--font-display)}
+.stops p{margin:0;color:var(--muted);font-size:14.5px}
+.stops label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.stops input{margin-top:3px;width:18px;height:18px;accent-color:var(--weak);flex:none}
+
+aside.verdict{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}
+@media (max-width:880px){aside.verdict{position:static}}
+.vlabel{font:700 12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chip{justify-self:start;font:800 13px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid currentColor}
+.t-nogo{color:var(--weak);background:var(--weak-bg)}
+.t-maybe{color:var(--ok);background:var(--ok-bg)}
+.t-lean{color:var(--lean);background:var(--lean-bg)}
+.t-go{color:var(--strong);background:var(--strong-bg)}
+.t-pending{color:var(--muted);background:transparent}
+.headline{font:800 26px/1.15 var(--font-display);margin:0;text-wrap:balance}
+.why{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink)}
+
+.bars{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:96px minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px}
+.track{height:10px;border-radius:5px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fill{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--line-strong);transition:transform .25s}
+.fill.weak{background:var(--weak)} .fill.ok{background:var(--ok)} .fill.strong{background:var(--strong)}
+.bars .n{text-align:right;font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
+
+.next{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.next p{margin:0}
+.next a{color:var(--accent)}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px var(--font-display);border-radius:6px;padding:10px 14px;cursor:pointer;border:1px solid var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input[type=text]:focus-visible,.stops input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{font-size:14px;color:var(--strong);min-height:1.2em}
+textarea.fallback{width:100%;box-sizing:border-box;min-height:140px;font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;padding:8px}
+
+footer .wrap{padding-block:0 32px;color:var(--muted);font-size:13.5px;display:grid;gap:4px;max-width:1120px}
+footer p{margin:0;max-width:75ch}
+footer a{color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Maryland SBDC &middot; Government Contracting Workshop</div>
+    <h1>pWin Scorer</h1>
+    <p class="lede">Rate one opportunity 1&ndash;5 on the Four C's: Customer, Competition, Capabilities, Cost. <b>Weak on two or more is a red flag.</b></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="col">
+      <div class="example" id="example">
+        <span><b>This is a filled-in example.</b> Change any score to make it yours.</span>
+        <button type="button" class="ghost" id="clearTop">Start blank</button>
+      </div>
+
+      <label class="opp" for="opp">Opportunity you're scoring
+        <input type="text" id="opp" placeholder="Name, solicitation number, or SAM.gov / eMMA link" autocomplete="off">
+      </label>
+
+      <div class="cs" id="cs"></div>
+
+      <fieldset class="stops" id="stops">
+        <legend>Hard stops</legend>
+        <p>Check any that are true. One is enough for a No-Go, whatever the score.</p>
+      </fieldset>
+    </div>
+
+    <aside class="verdict" aria-labelledby="vh">
+      <div class="vlabel">Your read</div>
+      <span class="chip t-pending" id="chip">Not scored</span>
+      <h2 class="headline" id="vh" aria-live="polite">Score all four C's</h2>
+      <p class="why" id="why"></p>
+      <div class="meta" id="meta"></div>
+      <ul class="bars" id="bars" aria-label="Scores by C"></ul>
+      <div class="next" id="nextBox" hidden>
+        <div class="vlabel">Your next move</div>
+        <p id="next"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copy">Copy my results</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <div class="status" id="status" role="status"></div>
+      <textarea class="fallback" id="fallback" readonly hidden aria-label="Your results, ready to copy"></textarea>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>pWin here is a structured gut check, not a statistic. Use it to decide where your proposal hours go, and re-score when something changes.</p>
+    <p>Maryland Small Business Development Center &middot; Government Contracting Workshop Series &middot; Free one-on-one advising: <a href="https://www.marylandsbdc.org" target="_blank" rel="noopener">marylandsbdc.org</a></p>
+  </div>
+</footer>
+
+<script>
+const CS = [
+  { id: "customer", name: "Customer",
+    q: "Do you know them? Have you engaged? Do you understand their pain?",
+    a: ["Never talked to the buying office", "Know the office and the need; one contact", "Met the buyer; you know their pain and they know you"],
+    next: "Get in front of the buyer before the solicitation drops: the agency's small business office (OSDBU), industry days, and the forecast on SAM.gov or eMMA. Once it drops, questions go to the contracting officer only." },
+  { id: "competition", name: "Competition",
+    q: "Who else is bidding? Who's the incumbent, and is the customer happy with them?",
+    a: ["Don't know who else is bidding", "Know the incumbent and one or two others", "Know the field, and you have a clear edge"],
+    next: "Look up the incumbent and what they were paid on USAspending.gov. If they've held it for years and the customer is happy, bring something different or pass." },
+  { id: "capabilities", name: "Capabilities",
+    q: "Can you do the work? Do you have past performance on this type of contract?",
+    a: ["Haven't done this type of work", "Similar work, but commercial or private", "Government past performance on this same type of contract"],
+    next: "Find a teaming partner or a sub role that brings the past performance you lack. Similar commercial work is not the same as federal past performance." },
+  { id: "cost", name: "Cost",
+    q: "Can you win on price? Do you understand the pricing structure?",
+    a: ["No idea what this should cost", "Rough sense of the price range", "Know the pricing structure and can win on price"],
+    next: "Pull past award amounts for this work on USAspending.gov, then build your price up from your real costs." },
+];
+const STOPS = [
+  { id: "time", label: "We don't have time to write an excellent proposal" },
+  { id: "thin", label: "It would stretch us too thin or hurt current work" },
+  { id: "conflict", label: "We have a business or ethical conflict" },
+  { id: "real", label: "We don't believe it's real or winnable" },
+];
+const GO_NEXT = "Read Sections L and M of the solicitation and build your compliance matrix. Block proposal time on the calendar now.";
+const EXAMPLE = { opp: "Janitorial services at a federal building (example)", scores: { customer: 2, competition: 2, capabilities: 4, cost: 3 }, stops: [], example: true };
+const KEY = "govcon-pwin-scorer-v1";
+
+const lvl = (n) => (n <= 2 ? "weak" : n === 3 ? "ok" : "strong");
+const nameOf = (id) => CS.find((c) => c.id === id).name;
+const joinNames = (ids) => ids.map(nameOf).join(ids.length === 2 ? " and " : ", ");
+
+// Pure scoring. Weak = 1 or 2, matching the workshop checkpoint ("below 3 on two or more").
+function evaluate(scores, stops) {
+  const scored = CS.filter((c) => scores[c.id]);
+  if (scored.length < CS.length) return { complete: false, scored: scored.length };
+  const total = CS.reduce((s, c) => s + scores[c.id], 0);
+  const weak = CS.filter((c) => scores[c.id] <= 2).map((c) => c.id);
+  const lowest = CS.reduce((lo, c) => (scores[c.id] < scores[lo.id] ? c : lo), CS[0]);
+  const band = weak.length >= 2 ? "Low" : weak.length === 1 || total < 16 ? "Medium" : "High";
+  const r = { complete: true, total, weak, band, next: lowest.next };
+  if (stops.length) {
+    return { ...r, tone: "nogo", chip: "No-Go", headline: "No-Go: a hard stop is checked",
+      why: "You checked: " + stops.map((s) => STOPS.find((x) => x.id === s).label.toLowerCase()).join("; ") + ". Pass on this one and protect the work you have.",
+      next: band === "Low" ? r.next : "Keep watching it. If the hard stop clears before the deadline, score it again." };
+  }
+  if (band === "Low") return { ...r, tone: "nogo", chip: "No-Go", headline: "No-Go, unless you can fix it fast",
+    why: "You're weak on " + joinNames(weak) + ". Weak on two or more C's is the red flag." };
+  if (weak.length === 1) return { ...r, tone: "maybe", chip: "Maybe", headline: "Maybe: fix " + nameOf(weak[0]) + " first",
+    why: nameOf(weak[0]) + " is weak. Shore it up before you commit proposal hours.", next: CS.find((c) => c.id === weak[0]).next };
+  if (band === "Medium") return { ...r, tone: "lean", chip: "Lean Go", headline: "Lean Go",
+    why: "No weak spots, but nothing is strong yet. Raise your lowest C, " + lowest.name + ", before the deadline." };
+  return { ...r, tone: "go", chip: "Go", headline: "Go",
+    why: "Strong on all four. Go, as long as you have time for an excellent proposal.", next: GO_NEXT };
+}
+
+// ponytail: inline self-check; console.assert is silent unless the scoring rules break.
+(() => {
+  const s = (a, b, c, d) => ({ customer: a, competition: b, capabilities: c, cost: d });
+  console.assert(evaluate(s(2, 2, 4, 3), []).chip === "No-Go", "two weak -> No-Go");
+  console.assert(evaluate(s(2, 4, 4, 4), []).chip === "Maybe", "one weak -> Maybe");
+  console.assert(evaluate(s(3, 3, 3, 3), []).chip === "Lean Go", "all 3s -> Lean Go");
+  console.assert(evaluate(s(4, 4, 4, 4), []).chip === "Go", "all 4s -> Go");
+  console.assert(evaluate(s(5, 5, 5, 5), ["time"]).chip === "No-Go", "hard stop overrides");
+  console.assert(evaluate(s(5, null, 5, 5), []).complete === false, "incomplete");
+})();
+
+let state = load();
+
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.scores) return v; } catch (e) {}
+  return structuredClone(EXAMPLE);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function touch() { if (state.example) { state.example = false; } save(); render(); }
+
+function build() {
+  const cs = document.getElementById("cs");
+  cs.innerHTML = CS.map((c) => `
+    <fieldset class="c">
+      <legend><span class="cname">${c.name}</span><span class="cval" id="v-${c.id}"></span></legend>
+      <p class="q">${c.q}</p>
+      <div class="scale">${[1, 2, 3, 4, 5].map((n) => `
+        <input type="radio" name="${c.id}" id="${c.id}-${n}" value="${n}"><label for="${c.id}-${n}" data-lvl="${lvl(n)}" aria-label="${c.name} ${n} of 5">${n}</label>`).join("")}
+      </div>
+      <ul class="anchors"><li><b>1</b><span>${c.a[0]}</span></li><li><b>3</b><span>${c.a[1]}</span></li><li><b>5</b><span>${c.a[2]}</span></li></ul>
+    </fieldset>`).join("");
+  cs.addEventListener("change", (e) => { state.scores[e.target.name] = Number(e.target.value); touch(); });
+
+  const st = document.getElementById("stops");
+  STOPS.forEach((s) => {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" id="stop-${s.id}" value="${s.id}"><span>${s.label}</span>`;
+    st.appendChild(l);
+  });
+  st.addEventListener("change", (e) => {
+    state.stops = STOPS.map((s) => s.id).filter((id) => document.getElementById("stop-" + id).checked);
+    touch();
+  });
+
+  const opp = document.getElementById("opp");
+  opp.addEventListener("input", () => { state.opp = opp.value; touch(); });
+
+  const clear = () => { state = { opp: "", scores: {}, stops: [], example: false }; save(); render(); document.getElementById("opp").focus(); };
+  document.getElementById("clear").addEventListener("click", clear);
+  document.getElementById("clearTop").addEventListener("click", clear);
+  document.getElementById("copy").addEventListener("click", copy);
+}
+
+function render() {
+  document.getElementById("example").hidden = !state.example;
+  const opp = document.getElementById("opp");
+  if (opp.value !== (state.opp || "")) opp.value = state.opp || "";
+  CS.forEach((c) => {
+    const v = state.scores[c.id];
+    [1, 2, 3, 4, 5].forEach((n) => { document.getElementById(`${c.id}-${n}`).checked = v === n; });
+    document.getElementById("v-" + c.id).textContent = v ? `${v} of 5` : "not scored";
+  });
+  STOPS.forEach((s) => { document.getElementById("stop-" + s.id).checked = state.stops.includes(s.id); });
+
+  const r = evaluate(state.scores, state.stops);
+  const chip = document.getElementById("chip");
+  document.getElementById("bars").innerHTML = CS.map((c) => {
+    const v = state.scores[c.id] || 0;
+    return `<li><span>${c.name}</span><span class="track"><span class="fill ${v ? lvl(v) : ""}" style="transform:scaleX(${v / 5})"></span></span><span class="n">${v || "&ndash;"}</span></li>`;
+  }).join("");
+  document.getElementById("fallback").hidden = true;
+  document.getElementById("status").textContent = "";
+
+  if (!r.complete) {
+    chip.className = "chip t-pending"; chip.textContent = "Not scored";
+    document.getElementById("vh").textContent = "Score all four C's";
+    document.getElementById("why").textContent = `${r.scored} of 4 scored so far. Be honest: Competition is the one people skip, and Capabilities is the one people overrate.`;
+    document.getElementById("meta").innerHTML = "";
+    document.getElementById("nextBox").hidden = true;
+    return;
+  }
+  chip.className = "chip t-" + r.tone; chip.textContent = r.chip;
+  document.getElementById("vh").textContent = r.headline;
+  document.getElementById("why").textContent = r.why;
+  document.getElementById("meta").innerHTML = `<span>pWin: <b>${r.band}</b></span><span>Score: <b>${r.total} of 20</b></span><span>Weak C's: <b>${r.weak.length}</b></span>`;
+  document.getElementById("next").textContent = r.next;
+  document.getElementById("nextBox").hidden = false;
+}
+
+function summary() {
+  const r = evaluate(state.scores, state.stops);
+  const lines = ["pWin check" + (state.opp ? ": " + state.opp : "")];
+  lines.push(CS.map((c) => `${c.name} ${state.scores[c.id] || "-"}/5`).join(" · ") + (r.complete ? ` = ${r.total} of 20` : ""));
+  if (r.complete) {
+    lines.push(`pWin: ${r.band}. Decision: ${r.headline}.`);
+    lines.push(r.why);
+    lines.push("Next: " + r.next);
+  } else lines.push("Not finished: score all four C's.");
+  lines.push("", "Maryland SBDC Government Contracting Workshop · pWin Scorer");
+  return lines.join("\n");
+}
+
+function copy() {
+  const text = summary();
+  const status = document.getElementById("status");
+  const fb = document.getElementById("fallback");
+  const fallback = () => { fb.value = text; fb.hidden = false; fb.focus(); fb.select(); status.textContent = "Select-all is done. Press Ctrl+C (or Cmd+C) to copy."; };
+  if (!navigator.clipboard) return fallback();
+  navigator.clipboard.writeText(text).then(() => { fb.hidden = true; status.textContent = "Copied. Paste it into an email to your SBDC advisor."; }, fallback);
+}
+
+build();
+render();
+</script>

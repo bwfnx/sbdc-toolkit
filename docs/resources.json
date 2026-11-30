@@ -198,6 +198,19 @@
    "topic": "Events & training",
    "kind": "Screens",
    "added": "2026-10-08"
+  },
+  {
+   "title": "GovCon pWin Scorer",
+   "tagline": "Score one government contract opportunity on the Four C's and get a go or no-go read before you spend proposal hours.",
+   "links": [
+    {
+     "label": "Open the scorer",
+     "href": "resources/govcon-pwin-scorer/pwin-scorer.html"
+    }
+   ],
+   "topic": "Events & training",
+   "kind": "Page",
+   "added": "2026-11-29"
   }
  ]
 }
