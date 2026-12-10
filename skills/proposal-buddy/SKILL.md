@@ -249,4 +249,3 @@ Read these as needed — don't load them all at once:
 - `references/proposal-writing-guide.md` — Detailed writing methodology from the workshop series. Read when helping write or review proposal sections.
 - `references/brandon-voice.md` — Voice and tone guide. Read when you need to calibrate your communication style.
 - `references/templates/` — Excel templates for capture management and compliance matrix. Offer these when relevant.
-                                                                                                                                                                                                                                                                                                           
