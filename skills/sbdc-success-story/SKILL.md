@@ -116,7 +116,7 @@ That workflow:
 
 1. Asks whether the story is internal (no release needed) or public.
 2. Confirms the details.
-3. Builds a branded approval email with `scripts/build_authorization_email.py`.
+3. Builds a branded approval email with `scripts/build_authorization_email.py`, or by hand from `assets/authorization-email.md` where the script is not bundled.
 4. Leaves it as an **unsent** Gmail draft for the consultant to review and send, with their Neoserra postbox in Bcc.
 5. Later, logs the client's approval by forwarding it to that postbox, after the consultant says yes.
 

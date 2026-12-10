@@ -55,7 +55,7 @@ The script fills the branded template (`assets/authorization-email.html`), write
 - **Web address:** remove it. The Gmail connector rewrites links into google.com/url redirects.
 - **Invalid email or date:** correct it.
 
-If you can't run code, fill `assets/authorization-email.html` by hand following the same rules. Copy the release text word for word from `references/publicity-release.md`.
+If you can't run code, or the script is not bundled, fill the same template by hand from `assets/authorization-email.md` following the same rules. Copy the release text word for word from `references/publicity-release.md`.
 
 ## Step 5 — Create an unsent draft (never send)
 

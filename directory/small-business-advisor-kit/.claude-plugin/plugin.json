@@ -1,0 +1,9 @@
+{
+  "name": "small-business-advisor-kit",
+  "description": "Small business advisor kit: 14 skills for client follow-up emails, meeting notes, SOPs, re-engagement, underwriting and capital coaching, debt workouts, grants, business model canvas, TAM-SAM-SOM, marketing plans, government proposals, success stories, referrals, and training newsletters.",
+  "version": "0.7.0",
+  "author": {
+    "name": "Brandon Mason"
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -25,4 +25,4 @@ Work from the client's actual numbers and situation. Across the conversation, he
 
 ## Reference
 
-The bundled `references/restructuring-debt-guide.pdf` (ASBDC "Restructuring Debt — DIY Guide") is the source playbook for restructuring options and creditor-workout steps. Draw on it when walking a client through their options.
+Where it is bundled, `references/restructuring-debt-guide.md` (Markdown text of the original PDF) (ASBDC "Restructuring Debt — DIY Guide") is the source playbook for restructuring options and creditor-workout steps. Draw on it when walking a client through their options.
