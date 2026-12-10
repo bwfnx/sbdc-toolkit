@@ -102,32 +102,40 @@
         <h2><span class="num">1</span>Install my whole toolkit &mdash; pick your tool</h2>
         <div class="rule"></div>
 
-        <div class="try">
-          <p class="t">Claude (Claude Code or Cowork) &mdash; two pastes</p>
+        <p>Install through the <strong>marketplace</strong>. It&rsquo;s the only way that keeps you current: when a skill changes, your copy updates. Every tool takes the same source:</p>
           <div class="copyrow">
-            <code id="cmd-claude-1">/plugin marketplace add https://github.com/bwfnx/sbdc-toolkit.git</code>
+            <code id="cmd-source">bwfnx/sbdc-toolkit</code>
+            <button class="copybtn" data-copy="cmd-source" aria-label="Copy marketplace source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="label">Copy</span></button>
+          </div>
+
+        <div class="try">
+          <p class="t">Claude app (desktop or claude.ai)</p>
+          <p>Customize &rarr; <strong>Plugins</strong> &rarr; <strong>Add marketplace</strong> &rarr; paste the source above &rarr; <strong>Install</strong> sbdc-toolkit.</p>
+          <p class="hint">Then turn on <strong>Sync automatically</strong> on the marketplace, so updates arrive by themselves.</p>
+        </div>
+
+        <div class="try">
+          <p class="t">ChatGPT (Work mode)</p>
+          <p>Plugins &amp; skills &rarr; Plugins &rarr; arrow next to <strong>Add</strong> &rarr; <strong>Add marketplace</strong>. In Source, paste only the line above, click Add marketplace, then <strong>Install</strong> SBDC Toolkit if it asks.</p>
+          <p class="hint">&ldquo;Invalid marketplace source format&rdquo;? Paste only <code>bwfnx/sbdc-toolkit</code>, with no https:// and no other words.</p>
+        </div>
+
+        <div class="try">
+          <p class="t">Claude Code &mdash; two pastes</p>
+          <div class="copyrow">
+            <code id="cmd-claude-1">/plugin marketplace add bwfnx/sbdc-toolkit</code>
             <button class="copybtn" data-copy="cmd-claude-1" aria-label="Copy Claude marketplace command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="label">Copy</span></button>
           </div>
           <div class="copyrow">
             <code id="cmd-claude-2">/plugin install sbdc-toolkit@maryland-sbdc</code>
             <button class="copybtn" data-copy="cmd-claude-2" aria-label="Copy Claude install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="label">Copy</span></button>
           </div>
-          <p class="hint">Paste the first line, wait for it to finish, then the second. If it asks, say yes.</p>
+          <p class="hint">Then run <code>/plugin</code>, open Marketplaces, select maryland-sbdc and turn auto-update on.</p>
         </div>
 
         <div class="try">
-          <p class="t">ChatGPT &mdash; connect the GitHub repo</p>
-          <p>Settings &rarr; Connectors &rarr; <strong>GitHub</strong> &rarr; connect, and give it access to this repo:</p>
-          <div class="copyrow">
-            <code id="cmd-gpt-repo">github.com/bwfnx/SBDC-toolkit</code>
-            <button class="copybtn" data-copy="cmd-gpt-repo" aria-label="Copy repo address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="label">Copy</span></button>
-          </div>
-          <p class="hint">Then in a chat, say &ldquo;use the skills in my connected SBDC-toolkit repo&rdquo; and name the task.</p>
-        </div>
-
-        <div class="try">
-          <p class="t">Neither works? Upload the files directly</p>
-          <p style="margin-bottom:6px;">Everything is also in the <a href="https://github.com/bwfnx/sbdc-toolkit/archive/refs/heads/main.zip">toolkit download on GitHub</a>. Download <strong>sbdc-toolkit-main.zip</strong> (or a single <code>.skill</code> file) and upload it into your chat or your tool&rsquo;s Skills settings.</p>
+          <p class="t">Installed it before from a download?</p>
+          <p>A downloaded <code>.plugin</code> file or zip never updates. Remove it, then add the marketplace above. If your account can&rsquo;t use a marketplace at all, see the <a href="https://github.com/bwfnx/sbdc-toolkit#install">last-resort options</a>.</p>
         </div>
       </section>
 
