@@ -107,28 +107,36 @@ Every name links to its guide: what to have ready, what to say, what comes back,
 
 ## Install
 
-Pick the assistant you already use. The outputs are the same.
+Install through the **marketplace**. It's the only way that keeps you current: when a skill changes, your copy updates. A downloaded copy stays frozen at the version you downloaded.
 
-<details>
-<summary><strong>ChatGPT</strong> — Business and Enterprise workspaces</summary>
+Pick the assistant you already use. The outputs are the same. Everywhere, the marketplace source is:
+
+```
+bwfnx/sbdc-toolkit
+```
+
+<details open>
+<summary><strong>Claude app</strong> — desktop or claude.ai, no GitHub account needed</summary>
 <br/>
 
-Skills replace custom GPTs (OpenAI is retiring GPTs on Enterprise workspaces **December 11, 2026**). Two ways in:
-
-1. **Install from GitHub** — switch the chat to **Work mode** (a regular chat can't install from GitHub), then paste:
-   ```
-   install https://github.com/bwfnx/sbdc-toolkit
-   ```
-2. **Upload the zip** — if your workspace blocks the GitHub install, download this repo as a ZIP (green **Code** button → Download ZIP) and upload it at [chatgpt.com/skills](https://chatgpt.com/skills).
-
-Plugins/Skills rolled out on Business and Enterprise workspaces on 22 Sep 2026; they were not yet available on personal/Plus accounts at that time. On an account without them, open any `skills/<name>/SKILL.md`, copy the whole file, and paste it into a **Project**'s instructions or a custom GPT. One skill per Project.
+1. Open **Customize** in the sidebar, then **Plugins**.
+2. Select **Add marketplace** and paste `bwfnx/sbdc-toolkit`.
+3. Find **sbdc-toolkit** in the list and click **Install**.
+4. On the marketplace, turn on **Sync automatically**. Without it, updates wait until you click **Check for updates**.
 </details>
 
 <details>
-<summary><strong>Claude app</strong> — desktop, no GitHub account needed</summary>
+<summary><strong>ChatGPT</strong> — Business, Enterprise and Edu workspaces</summary>
 <br/>
 
-Download `sbdc-toolkit.plugin` from the [latest release](https://github.com/bwfnx/sbdc-toolkit/releases/latest), drag it into a chat, and click **Accept**.
+1. Switch the chat to **Work** mode.
+2. Open **Plugins & skills**, then **Plugins**.
+3. Click the arrow next to **Add**, then **Add marketplace**.
+4. In **Source**, paste only `bwfnx/sbdc-toolkit` (no `https://`, nothing else), then click **Add marketplace**.
+5. If you see an **Install** button for SBDC Toolkit, click it.
+6. Check it: in a new chat, type `/` then `SBDC`. The skills list appears.
+
+"Invalid marketplace source format" means something besides `bwfnx/sbdc-toolkit` got pasted.
 </details>
 
 <details>
@@ -136,23 +144,37 @@ Download `sbdc-toolkit.plugin` from the [latest release](https://github.com/bwfn
 <br/>
 
 ```
-/plugin marketplace add https://github.com/bwfnx/sbdc-toolkit.git
+/plugin marketplace add bwfnx/sbdc-toolkit
 ```
 ```
 /plugin install sbdc-toolkit@maryland-sbdc
 ```
 
-The repo is public, so no authentication is required.
+Then turn on updates: run `/plugin`, open the **Marketplaces** tab, select **maryland-sbdc**, and turn auto-update on. Claude Code leaves it off for marketplaces outside Anthropic's own.
 </details>
 
 <details>
-<summary><strong>Anything else</strong></summary>
+<summary><strong>Installed it before from a download?</strong> Switch to the marketplace</summary>
 <br/>
 
-Copy the skill text into whatever system prompt, project instruction, or agent config your assistant uses. Nothing in the files is vendor-specific.
+If you dragged in a `sbdc-toolkit.plugin` file or uploaded a zip, that copy never updates. Switch once:
+
+1. Remove the old copy. **Claude app:** Customize → Plugins → open SBDC Toolkit → **Remove**. **ChatGPT:** remove the uploaded toolkit from your skills.
+2. Follow the steps for your assistant above.
+
+Not sure which you have? Add the marketplace anyway. It's what sends you every update.
 </details>
 
-**Updating:** Claude Code — `/plugin marketplace update maryland-sbdc`. Claude app — download the newer `.plugin` from the [latest release](https://github.com/bwfnx/sbdc-toolkit/releases/latest) and Accept again. ChatGPT — re-paste the changed skill file.
+<details>
+<summary><strong>Can't use a marketplace?</strong> Last resort</summary>
+<br/>
+
+Some accounts block marketplaces, and personal ChatGPT accounts don't have plugins. There you can copy any `skills/<name>/SKILL.md` into a **Project**'s instructions (one skill per Project), or download `sbdc-toolkit.plugin` from the [latest release](https://github.com/bwfnx/sbdc-toolkit/releases/latest). Either way the copy won't update itself, so check the [releases page](https://github.com/bwfnx/sbdc-toolkit/releases) for new versions and replace your copy when one comes out.
+
+Nothing in the files is vendor-specific, so the same text works in any assistant that accepts custom instructions.
+</details>
+
+**Updating:** marketplace installs update on their own once **Sync automatically** (Claude app) or auto-update (Claude Code) is on. To update now: Claude app — **Check for updates** on the marketplace; Claude Code — `/plugin marketplace update maryland-sbdc`. Downloaded copies have to be replaced by hand, which is why the marketplace is the way to install.
 
 <br/>
 
